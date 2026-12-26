@@ -1,0 +1,39 @@
+<!doctype html><html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>画像サイズ計算と提出前チェック | SunData Tools</title><meta name="description" content="「横幅 1,200 px 以下、500 KB 以下」のように条件が二つあるときは、先に縦横の画素数を決め、書き出したファイルの容量を最後に確認します。">
+<link rel="canonical" href="https://sundata.tech/guides/upload-size.html">
+<link rel="alternate" hreflang="ja" href="https://sundata.tech/guides/upload-size.html">
+<link rel="alternate" hreflang="en" href="https://sundata.tech/en/guides/upload-size.html">
+<link rel="stylesheet" href="/guides/guide.css">
+<style>form[hidden]{display:none}form{padding:1.4rem;background:#e2f0e9;border-radius:16px;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}input{display:block;width:100%;font:inherit;border:1px solid #69877e;padding:.4rem;border-radius:6px}output{grid-column:1/-1;font-weight:bold;font-size:1.2rem}h2{line-height:1.4}</style></head>
+<body><header class="topbar"><a class="brand" href="/">SUNDATA TOOLS</a><nav><a href="./">ガイド一覧</a><a href="/en/guides/upload-size.html">English</a></nav></header>
+<section class="hero"><h1>画像サイズ計算と提出前チェック</h1><p>「横幅 1,200 px 以下、500 KB 以下」のように条件が二つあるときは、先に縦横の画素数を決め、書き出したファイルの容量を最後に確認します。</p></section>
+<main class="wrap"><h2>縦横比を保って縮小する</h2>
+<p>横 4,032 × 縦 3,024 の写真を横 1,200 に縮めると、縦は 900 です。画素数は元の約 8.9% になります。細かな模様やノイズの量で圧縮率が変わるため、容量が同じ割合で減るとは限りません。</p><p>画像の情報画面で幅と高さを確認し、下に入力してください。元画像より大きくなる場合は拡大しません。</p>
+<form hidden id="dimensions">
+<label>元の幅 (px)<input type="number" required min="1" max="100000" value="4032"></label>
+<label>元の高さ (px)<input type="number" required min="1" max="100000" value="3024"></label>
+<label>幅の上限 (px)<input type="number" required min="1" max="100000" value="1200"></label>
+<label>容量の上限 (KB)<input type="number" required min="1" max="1000000" value="500"></label>
+<output aria-live="polite"></output></form>
+<script>
+const form=document.querySelector('form'),out=form.querySelector('output')
+form.hidden=false
+form.onsubmit=e=>e.preventDefault()
+function resize(){
+ if(!form.checkValidity()){out.textContent="範囲内の正の整数を入力してください";return}
+ const [w,h,cap,kb]=Array.from(form.querySelectorAll('input'),i=>i.valueAsNumber)
+ const x=Math.min(w,cap),y=Math.max(1,Math.round(h*x/w))
+ out.textContent=x+' × '+y+' px · 容量上限 '+(kb*1000).toLocaleString()+' バイト'
+}
+form.oninput=resize
+resize()
+</script>
+<p>ここでは 1 KB を 1,000 バイトで計算します。500 KB は 500,000 バイト、500 KiB は 512,000 バイトです。画面に「500 KB」と丸めて表示されても、実際は 500,300 バイトなら上限を超えます。</p>
+<h2>容量がまだ大きいとき</h2>
+<ol><li>元の写真を複製し、提出先が指定する縦横比に切り抜きます。正方形が必要な場合、横長の写真を無理に正方形へ引き伸ばすと顔の形が変わります。</li>
+<li>写真なら JPG で画質 85% を目安に一度保存します。上限を超えたら原本から 75% で再出力し、文字や髪の輪郭を等倍で比べます。透明な印影は PNG のまま余白を減らします。</li>
+<li>幅の下限がある場合は、それを下回らないようにしてください。指定が幅 1,200 px 固定なら、画素数を下げずに画質を調整します。拡張子を書き換えても形式は変わりません。</li></ol>
+<h2>送信前に保存したファイルを開く</h2>
+<p>プレビューだけで判断せず、ダウンロードしたファイルで向き、切り抜き、読みやすさ、実バイト数を確認します。複数の添付がある場合は合計容量の制限も確認します。</p>
+<p><a href="/">画像ツールを開く</a> · <a href="./image-compression.html">画像形式を選ぶ</a></p></main></body></html>

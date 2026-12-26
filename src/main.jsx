@@ -1758,6 +1758,12 @@ function App() {
         </div>
       </section>
       <footer>
+        <div>
+          <a href={lang === "en" ? "/en/guides/upload-size.html" : "/guides/upload-size.html"}>
+            {lang === "ja" ? "画像サイズ計算と提出前チェック" : lang === "zh" ? "图片尺寸换算（日文）" : "Image size calculator"}
+          </a>
+          <a href="https://game.sundata.tech/">Yoi Arcade</a>
+        </div>
         <a className="logo" href="#">
           <span>◉</span> SUNDATA TOOLS
         </a>

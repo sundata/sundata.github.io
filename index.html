@@ -54,7 +54,15 @@
     <title>無料の画像・PDF・証明写真ツール | SunData Tools</title>
   </head>
   <body>
-    <div id="root"><div class="boot">SunData Tools を読み込んでいます…</div></div>
+    <div id="root">
+      <main style="max-width:46rem;margin:5vh auto;padding:1.5rem;line-height:1.8;font-family:system-ui;color:#17312b">
+        <h1>SunData Tools</h1>
+        <p>ツールの起動には JavaScript が必要です。下のガイドはそのまま読めます。</p>
+        <h2><a href="/guides/upload-size.html">画像サイズ計算と提出前チェック</a></h2><p>「横幅 1,200 px 以下、500 KB 以下」のように条件が二つあるときは、先に縦横の画素数を決め、書き出したファイルの容量を最後に確認します。</p><p>横 4,032 × 縦 3,024 の写真を横 1,200 に縮めると、縦は 900 です。画素数は元の約 8.9% になります。細かな模様やノイズの量で圧縮率が変わるため、容量が同じ割合で減るとは限りません。</p>
+        <h2><a href="/guides/pdf-compression.html">PDF 圧縮の前に</a></h2><p>PDF に文字検索や入力欄が必要なら、まず原本で語句を検索し、入力欄を確認します。このサイトの画像化による圧縮ではそれらが失われる場合があります。</p>
+        <a href="/guides/">ガイド一覧</a> · <a href="/about.html">運営・編集方針</a> · <a href="https://game.sundata.tech/">Yoi Arcade</a>
+      </main>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

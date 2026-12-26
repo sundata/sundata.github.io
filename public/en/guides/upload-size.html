@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image size calculator and upload checklist | SunData Tools</title><meta name="description" content="When a form asks for a photo up to 1,200 pixels wide and 500 KB in size, set the dimensions first. Check the file size after exporting.">
+<link rel="canonical" href="https://sundata.tech/en/guides/upload-size.html">
+<link rel="alternate" hreflang="ja" href="https://sundata.tech/guides/upload-size.html">
+<link rel="alternate" hreflang="en" href="https://sundata.tech/en/guides/upload-size.html">
+<link rel="stylesheet" href="/guides/guide.css">
+<style>form[hidden]{display:none}form{padding:1.4rem;background:#e2f0e9;border-radius:16px;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}input{display:block;width:100%;font:inherit;border:1px solid #69877e;padding:.4rem;border-radius:6px}output{grid-column:1/-1;font-weight:bold;font-size:1.2rem}h2{line-height:1.4}</style></head>
+<body><header class="topbar"><a class="brand" href="/en/">SUNDATA TOOLS</a><nav><a href="./">All guides</a><a href="/guides/upload-size.html">日本語</a></nav></header>
+<section class="hero"><h1>Image size calculator and upload checklist</h1><p>When a form asks for a photo up to 1,200 pixels wide and 500 KB in size, set the dimensions first. Check the file size after exporting.</p></section>
+<main class="wrap"><h2>Resize without stretching</h2>
+<p>A 4,032 × 3,024 photo scaled to 1,200 pixels wide becomes 1,200 × 900. That leaves about 8.9% of the pixels. Fine patterns and noise affect compression, so the byte count may shrink by a different percentage.</p><p>Read the width and height from the image properties. Enter them below. The calculator never enlarges the original.</p>
+<form hidden id="dimensions">
+<label>Width (px)<input type="number" required min="1" max="100000" value="4032"></label>
+<label>Height (px)<input type="number" required min="1" max="100000" value="3024"></label>
+<label>Max width (px)<input type="number" required min="1" max="100000" value="1200"></label>
+<label>Size limit (KB)<input type="number" required min="1" max="1000000" value="500"></label>
+<output aria-live="polite"></output></form>
+<script>
+const form=document.querySelector('form'),out=form.querySelector('output')
+form.hidden=false
+form.onsubmit=e=>e.preventDefault()
+function resize(){
+ if(!form.checkValidity()){out.textContent="Enter a positive whole number within each limit.";return}
+ const [w,h,cap,kb]=Array.from(form.querySelectorAll('input'),i=>i.valueAsNumber)
+ const x=Math.min(w,cap),y=Math.max(1,Math.round(h*x/w))
+ out.textContent=x+' × '+y+' px · Limit '+(kb*1000).toLocaleString()+' bytes'
+}
+form.oninput=resize
+resize()
+</script>
+<p>This calculator uses 1 KB = 1,000 bytes. A 500 KB limit means 500,000 bytes, while 500 KiB allows 512,000. A file shown as 500 KB after rounding may contain 500,300 bytes and fail the first limit.</p>
+<h2>If the file still exceeds the limit</h2>
+<ol><li>Work on a copy. Crop to the required aspect ratio first. Stretching a landscape portrait into a square will distort the face.</li>
+<li>For a photo, try a JPEG at 85% quality. If it is too large, export again from the original at 75%. Compare text and hair edges at actual size. For a transparent stamp, trim blank margins and keep PNG.</li>
+<li>Check minimum dimensions. If the width must be exactly 1,200 px, adjust quality instead of reducing width. Changing the file extension does not convert the image.</li></ol>
+<h2>Open the exported file before sending</h2>
+<p>Check the downloaded file for orientation, cropping, legibility and exact byte count. When attaching multiple files, check the combined limit too.</p>
+<p><a href="/en/">Open the tools</a> · <a href="./image-compression.html">Compare formats</a></p></main></body></html>

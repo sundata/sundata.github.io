@@ -3592,3 +3592,15 @@ footer div {
   .knowledgeGrid { grid-template-columns: 1fr; }
   .knowledgeGrid article { padding: 24px; }
 }
+
+#root footer {
+  height: auto;
+  min-height: 100px;
+  padding-block: 24px;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+}
+#root footer div {
+  flex-wrap: wrap;
+  gap: 12px 18px;
+}
